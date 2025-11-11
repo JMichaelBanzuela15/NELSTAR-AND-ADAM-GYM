@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login/Register - Nelstar Fitness Gym</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 10px;
+        background-color: #ff4d4d;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover {
+        background-color: #ff3333;
+      }
+
+      .toggle-form {
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      .toggle-form a {
+        color: #ff4d4d;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Login Form -->
+      <form id="loginForm" action="login.php" method="POST">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            required
+            placeholder="Enter your email"
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            required
+            placeholder="Enter your password"
+          />
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+        <div class="toggle-form">
+          <a href="#" onclick="toggleForms()"
+            >Don't have an account? Register here</a
+          >
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form
+        id="registerForm"
+        action="register.php"
+        method="POST"
+        style="display: none"
+      >
+        <h2>Register</h2>
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input
+            type="text"
+            id="register-username"
+            name="username"
+            required
+            placeholder="Enter your username"
+          />
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input
+            type="email"
+            id="register-email"
+            name="email"
+            required
+            placeholder="Enter your email"
+          />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input
+            type="password"
+            id="register-password"
+            name="password"
+            required
+            placeholder="Enter your password"
+          />
+        </div>
+        <button type="submit" class="submit-btn">Register</button>
+        <div class="toggle-form">
+          <a href="#" onclick="toggleForms()"
+            >Already have an account? Login here</a
+          >
+        </div>
+      </form>
+    </div>
+
+    <script>
+      function toggleForms() {
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        if (loginForm.style.display === "none") {
+          loginForm.style.display = "block";
+          registerForm.style.display = "none";
+        } else {
+          loginForm.style.display = "none";
+          registerForm.style.display = "block";
+        }
+      }
+
+      // Show error/success messages if they exist in URL parameters
+      window.onload = function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get("error");
+        const success = urlParams.get("success");
+
+        if (error) {
+          alert(error);
+        }
+        if (success) {
+          alert(success);
+        }
+      };
+      // Handle form submission
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+          try {
+            const response = await fetch("login.php", {
+              method: "POST",
+              body: formData,
+            });
+
+            if (response.ok) {
+              window.location.href = "profile.php";
+            } else {
+              const error = await response.text();
+              alert(error);
+            }
+          } catch (err) {
+            alert("Login failed. Please try again.");
+          }
+        });
+
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+          try {
+            const response = await fetch("register.php", {
+              method: "POST",
+              body: formData,
+            });
+
+            if (response.ok) {
+              alert("Registration successful! Please login.");
+              toggleForms();
+            } else {
+              const error = await response.text();
+              alert(error);
+            }
+          } catch (err) {
+            alert("Registration failed. Please try again.");
+          }
+        });
+    </script>
+  </body>
+</html>
